@@ -113,6 +113,20 @@ It checks all **8,582** ledger entries and writes `rebuilt/verification.json`,
 `rebuilt/four405/` and `rebuilt/figures/`. It needs no expression or checkpoint
 download. Allow several minutes and about 1 GB RAM, plus space for the environment.
 
+### Tests
+
+```bash
+python -m pip install -r requirements-replay.txt
+python -m unittest discover -s tests -p "test_revision_ledger.py"   # 9 tests, no PyTorch
+python -m pytest tests                                              # 15 tests, needs pytest and the model environment
+```
+
+The ledger tests check the revision claim ledger and run in the replay
+environment; `tests/test_method_claims.py` executes the encoder, anchor
+geometry, contrastive pools and query mapping, so it needs the packages from
+`requirements-model.txt` plus `pytest` (`pip install -e '.[verify]'`). The
+`verify-release` workflow runs the ledger tests only.
+
 The [technical guide](docs/reproduction.md) specifies exact populations, input
 identities, tolerances, figure mappings, reference-selection timing and dependencies
 for model fitting and scoring. [Historical v1.0 assets](https://github.com/cliecy/SOLAR/releases/tag/v1.0)
